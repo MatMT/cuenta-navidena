@@ -1,0 +1,40 @@
+{
+  "actualizado": "2026-12-23T20:14:00.000Z",
+  "cfg": {
+    "shares": {},
+    "payers": {},
+    "extra": [],
+    "fixed": {
+      "Kevin": 350,
+      "Eleazar": 500
+    },
+    "todo": [
+      {
+        "id": "t1",
+        "n": "Vasos",
+        "by": ""
+      },
+      {
+        "id": "t2",
+        "n": "Soda",
+        "by": ""
+      },
+      {
+        "id": "t3",
+        "n": "Frijoles",
+        "by": ""
+      },
+      {
+        "id": "t4",
+        "n": "Limones",
+        "by": "Anderson"
+      },
+      {
+        "id": "t5",
+        "n": "Bolsa de nachos (regalada)",
+        "by": "Mateo"
+      }
+    ]
+  },
+  "pagos": []
+}

@@ -1,0 +1,5 @@
+# Las facturas electrónicas traen datos personales: solo se sube datos.json
+*.json
+!datos.json
+*.pdf
+.DS_Store
