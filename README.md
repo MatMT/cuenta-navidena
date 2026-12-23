@@ -26,7 +26,7 @@ En **Personas**, abre a alguien y toca **Compartir como imagen**, o usa **Imagen
 
 ## Privacidad
 
-`index.html` y `datos.json` contienen nombres y montos. No subas las facturas originales, porque traen documento de identidad y correo; `.gitignore` ya las excluye si usas git desde la terminal.
+`index.html` y `datos.json` contienen nombres y montos, y `index.html` también las cuentas para transferir (`ACC` y `OWNER`). No subas las facturas originales, porque traen documento de identidad y correo; `.gitignore` ya las excluye si usas git desde la terminal.
 
 ## Probarla en tu computadora
 

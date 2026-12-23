@@ -73,8 +73,10 @@ main{padding-bottom:104px}
 .name{overflow-wrap:anywhere}
 .td small{display:block;font-size:.9rem}
 body.ro .td{grid-template-columns:minmax(0,1fr)}
-body.ro .rw,body.ro [data-act=pay],body.ro [data-act=del],body.ro #goPay,body.ro #v-productos .tools,body.ro [data-act=fix],body.ro [data-act=name],body.ro [data-act=night]{display:none}
+body.ro .rw,body.ro [data-act=pay],body.ro [data-act=del],body.ro #goPay,body:not(.ro) #goHow,body.ro #v-productos .tools,body.ro [data-act=fix],body.ro [data-act=name],body.ro [data-act=night]{display:none}
 .plan h3{font-size:1.2rem}.plan .card{padding:16px}.plan ul{margin:10px 0 0;padding:0;list-style:none}.plan li{padding:7px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.acn{user-select:all;-webkit-user-select:all;font-size:1.15rem;display:block}
+#h-pagar{scroll-margin-top:90px}
 #ngForm textarea{height:210px;font:400 1rem/1.5 Nunito,system-ui,sans-serif}
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
 .head p{flex-basis:100%;color:var(--mute)}
@@ -203,7 +205,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
       <div class="prog" id="prog" role="progressbar" aria-label="Dinero recibido" aria-valuemin="0" aria-valuemax="100"><i id="fProg" style="width:0"></i></div>
       <div class="facts"><span>Recibido <b class="num" id="fRecv">$0.00</b></span><span>Gasto total <b class="num" id="fTotal">$0.00</b></span></div>
       <p id="status" style="margin-top:4px">Cargando lo guardado…</p>
-      <button type="button" class="gold" id="goPay">Registrar un pago</button>
+      <button type="button" class="gold" id="goPay">Registrar un pago</button><button type="button" class="gold" id="goHow">Cómo pagar</button>
     </div>
     <svg id="tree" viewBox="0 0 300 358" role="group" aria-label="Árbol con una esfera por persona. Toca una para ver su detalle.">
       <defs>
@@ -226,6 +228,8 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     <div>
       <div class="head"><h2 id="h-inicio" tabindex="-1">Quién falta por pagar</h2></div>
       <ul class="card" id="pending"></ul>
+      <div class="head" style="margin-top:28px"><h2 id="h-pagar" tabindex="-1">Cómo pagar</h2></div>
+      <ul class="card" id="accts"></ul>
     </div>
     <div>
       <div class="head"><h2>Qué falta llevar</h2></div>
@@ -270,6 +274,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
       <div class="head"><h2>Exportar</h2></div>
       <div class="stackb">
         <button type="button" class="alt" id="imAll2" data-act="img" data-p="-1">Imagen de todos</button>
+        <button type="button" class="alt" id="cpPay">Copiar mensaje de cobro</button>
         <button type="button" id="cpTxt">Copiar resumen para el grupo</button>
         <button type="button" class="alt" id="dlCsv" hidden>Descargar CSV para Excel</button>
         <button type="button" class="alt" id="dlJson" hidden>Descargar JSON</button>
@@ -362,6 +367,8 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 {
 const P=['Mateo','Edwin','Eleazar','Kevin','Saraí','Anderson','Josué'];
 const HOST='Mateo',NOALC=['Eleazar','Kevin'];
+// Cuentas para recibir transferencias. Van aquí y no en datos.json para que un archivo viejo no las borre.
+const OWNER='Oscar Mateo Elías López',ACC=[['Banco Agrícola','3791217306'],['Banco Cuscatlán','404489000356302']];
 const CATS=[
  {id:'churros',n:'Churros',c:'#e0913a'},
  {id:'gomitas',n:'Gomitas',c:'#e2588c'},
@@ -544,6 +551,8 @@ function render(){
   $('todo').innerHTML=todos().map(t=>{const by=P.includes(t.by)?t.by:'',id=esc(t.id);
     return `<li class="td"><div><span class="name" style="font-weight:800">${esc(t.n)}</span><small class="${by?'ok':'owe'}">${by?'Lo lleva '+esc(N(by)):'Falta quién lo lleve'}</small></div>${readOnly?'':`<select id="td-${id}" data-act="todo" data-id="${id}" aria-label="Quién lleva ${esc(t.n)}"><option value="">¿Quién?</option>${P.map(p=>`<option value="${esc(p)}"${p===by?' selected':''}>${esc(N(p))}</option>`).join('')}</select><button type="button" class="alt x" id="tx-${id}" data-act="name" data-kind="t" data-id="${id}" aria-label="Editar ${esc(t.n)}">${PEN}</button>`}</li>`}).join('')||'<li class="empty">No falta nada.</li>';
 
+  $('accts').innerHTML=ACC.map(([b,n],i)=>`<li class="row"><div><span class="name">${b}</span><small>Cuenta de ahorro</small><span class="num acn">${n}</span></div><div class="end"><button type="button" class="alt" id="ac-${i}" data-act="acct" data-k="${i}" aria-label="Copiar número de ${b}">Copiar</button></div></li>`).join('')+`<li class="row" style="display:block"><p>A nombre de <b>${OWNER}</b>. Después mándale el comprobante a ${esc(N(HOST))}.</p><p class="note" style="margin-top:6px">También puedes darle el efectivo en persona.</p></li>`;
+
   $('nights').innerHTML=nights().map((n,i)=>`<div class="card"><h3>${esc(n.d)} de diciembre</h3><p class="note">${esc(crew(n))}</p><ul>${n.items.map(t=>{const k=t.indexOf(':');return `<li>${k>0?`<b>${esc(t.slice(0,k+1))}</b>${esc(t.slice(k+1))}`:esc(t)}</li>`}).join('')}</ul><div class="tools rw"><button type="button" class="alt" id="ng-${i}" data-act="night" data-k="${i}">Editar el ${esc(n.d)}</button></div></div>`).join('');
 
   $('pending').innerHTML=m.tr.length?m.tr.map(t=>`<li class="row"><div><span class="name">${esc(N(t.from))}</span><small>le debe a ${esc(N(t.to))}</small></div><div class="end"><span class="num">${money(t.c)}</span><button type="button" class="alt" id="pd-${P.indexOf(t.from)}-${P.indexOf(t.to)}" data-act="pay" data-f="${esc(t.from)}" data-t="${esc(t.to)}" aria-label="Registrar pago de ${esc(N(t.from))} a ${esc(N(t.to))}, ${money(t.c)}">Registrar</button></div></li>`).join(''):`<li class="empty">${settled?'Nadie debe nada.':'Hay productos sin asignar. Revísalos en Productos.'}</li>`;
@@ -584,6 +593,15 @@ function refocus(id){
   const e=$(id);(e&&!e.disabled?e:$('h-'+view)).focus({preventScroll:true});
 }
 
+// Mensaje para cobrar por WhatsApp, con lo que falta al momento de copiarlo.
+function cobro(m){
+  const L=['🎄 *Cuenta navideña*',''],ow=m.tr.filter(t=>t.to===HOST);
+  if(ow.length){L.push('Esto falta de cada quien:');ow.forEach(t=>L.push(`• ${N(t.from)}: ${money(t.c)}${m.sent[t.from]?` (ya dio ${money(m.sent[t.from])})`:''}`))}
+  else L.push('¡Ya no falta nada! Gracias a todos.');
+  if(ow.length)L.push('','Pueden pagar como les quede mejor:','','💵 *Efectivo:* me lo dan en persona.','','🏦 *Transferencia* (cuentas de ahorro):',...ACC.map(([b,n])=>`${b}: ${n}`),`Titular: ${OWNER}`,'','Si transfieren, mándenme el comprobante por aquí.');
+  if(web.on)L.push('','El detalle de cada quien está aquí:',location.origin+location.pathname);
+  return L.join('\n');
+}
 function summary(m){
   const L=['Cuenta navideña (24 al 31 de diciembre)','Total gastado: '+money(m.total)];
   m.rc.forEach(x=>L.push(`  ${x.r.store} ${fdate(x.r.date)}: ${money(x.r.total)} (pagó ${N(x.payer)})`));
@@ -764,6 +782,7 @@ document.addEventListener('click',e=>{
   else if(a==='pay')openPay(b.dataset.f,b.dataset.t);
   else if(a==='del')delPay(b.dataset.id);
   else if(a==='img')openImg(b.dataset.p==='plan'?'plan':+b.dataset.p);
+  else if(a==='acct'){const x=ACC[+b.dataset.k];copy(x[1],'Número de '+x[0],'No se pudo copiar. Mantén presionado el número.')}
   else if(a==='night')openNight(+b.dataset.k);
   else if(a==='name')openName(b.dataset.kind,b.dataset.kind==='p'?P[+b.dataset.p]:b.dataset.id);
   else if(a==='fix')openFix(+b.dataset.p);
@@ -978,10 +997,12 @@ $('ex-file').addEventListener('change',async e=>{
   e.target.value='';
 });
 
-async function copy(text,label){
+async function copy(text,label,help){
   try{await navigator.clipboard.writeText(text);toast(label+' copiado.')}
-  catch(e){const t=$('out');t.value=text;t.focus();t.select();toast('Copia el texto de la vista previa.')}
+  catch(e){if(help){toast(help);return}const t=$('out');t.value=text;t.focus();t.select();toast('Copia el texto de la vista previa.')}
 }
+$('cpPay').onclick=()=>{const t=cobro(model());$('out').value=t;copy(t,'Mensaje de cobro')};
+$('goHow').onclick=()=>{$('h-pagar').scrollIntoView();$('h-pagar').focus({preventScroll:true})};
 $('cpTxt').onclick=()=>copy(summary(model()),'Resumen');
 $('cpCsv').onclick=()=>{const c=csv(model());$('out').value=c;copy(c,'CSV')};
 const save=async(filename,data)=>{try{await dl.save({filename,data})}catch(e){toast('No se descargó.')}};
