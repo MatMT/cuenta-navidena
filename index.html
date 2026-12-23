@@ -73,7 +73,9 @@ main{padding-bottom:104px}
 .name{overflow-wrap:anywhere}
 .td small{display:block;font-size:.9rem}
 body.ro .td{grid-template-columns:minmax(0,1fr)}
-body.ro .rw,body.ro [data-act=pay],body.ro [data-act=del],body.ro #goPay,body.ro #v-productos .tools,body.ro [data-act=fix],body.ro [data-act=name]{display:none}
+body.ro .rw,body.ro [data-act=pay],body.ro [data-act=del],body.ro #goPay,body.ro #v-productos .tools,body.ro [data-act=fix],body.ro [data-act=name],body.ro [data-act=night]{display:none}
+.plan h3{font-size:1.2rem}.plan .card{padding:16px}.plan ul{margin:10px 0 0;padding:0;list-style:none}.plan li{padding:7px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#ngForm textarea{height:210px;font:400 1rem/1.5 Nunito,system-ui,sans-serif}
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
 .head p{flex-basis:100%;color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -190,6 +192,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 <div class="sync pad" id="sync" role="region" aria-label="Modo edición" hidden>
   <p id="syncMsg"></p>
   <div class="tools" id="syncBtns"><button type="button" class="gold" id="syDown">Descargar datos.json</button><button type="button" class="alt" id="syDrop">Descartar cambios</button></div>
+  <p id="syUp" style="margin-top:8px" hidden><a id="syLink" target="_blank" rel="noopener" style="color:inherit;display:inline-block;padding:10px 0;font-weight:800;text-decoration:underline">Abrir GitHub para subirlo</a><br><span class="note">El archivo se tiene que llamar datos.json, sin números. Si ya tenías uno descargado, borra el viejo antes.</span></p>
 </div>
 
 <main id="main" tabindex="-1">
@@ -234,6 +237,10 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
       <div class="head"><h2>Pagos recibidos</h2></div>
       <ul class="card" id="payList"></ul>
     </div>
+  </div>
+  <div class="pad" style="padding-bottom:24px">
+    <div class="head"><h2>Plan del 24 y 31</h2><button type="button" class="alt" id="imPlan" data-act="img" data-p="plan">Imagen del plan</button></div>
+    <div class="two plan" id="nights"></div>
   </div>
 </section>
 
@@ -328,6 +335,15 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   </form>
 </div></dialog>
 
+<dialog id="ngDlg" aria-labelledby="ngT"><div class="sheet">
+  <div class="bar"><h2 id="ngT">Plan</h2><button type="button" class="alt x" data-close aria-label="Cerrar">×</button></div>
+  <form id="ngForm" novalidate>
+    <fieldset class="chips full"><legend>Quién viene</legend><div id="ngWho" style="display:contents"></div></fieldset>
+    <label class="full">Qué va a haber, una cosa por línea<textarea id="ng-in" maxlength="900"></textarea></label>
+    <button type="submit" class="full">Guardar</button>
+  </form>
+</div></dialog>
+
 <dialog id="fixDlg" aria-labelledby="fixT"><div class="sheet">
   <div class="bar"><h2 id="fixT">Monto acordado</h2><button type="button" class="alt x" data-close aria-label="Cerrar">×</button></div>
   <p id="fx-info"></p>
@@ -380,7 +396,8 @@ const BASE=[
 // Lo acordado al 23 dic: se ve mientras carga, o si quien abre no entró con su cuenta.
 const START={shares:{},payers:{},extra:[],fixed:{Kevin:350,Eleazar:500},todo:[
  {id:'t1',n:'Vasos',by:''},{id:'t2',n:'Soda',by:''},{id:'t3',n:'Frijoles',by:''},
- {id:'t4',n:'Limones',by:'Anderson'},{id:'t5',n:'Bolsa de nachos (regalada)',by:'Mateo'}]};
+ {id:'t4',n:'Limones',by:'Anderson'},{id:'t5',n:'Bolsa de nachos (regalada)',by:'Mateo'},{id:'t6',n:'Otra salsa de queso para el 31',by:''}],
+ nights:[{"d": 24, "out": ["Josué"], "items": ["Nachos: media bolsa, 1 lata de chili y la salsa de queso", "Malvaviscos: media bolsa y 50 palillos", "Boquitas: Big Mix y 2 bolsas Diana", "Gomitas: 4 bolsas, una de cada tipo", "Vodka y jugo: la mitad", "Agua mineral: 1 botella", "Bebidas aparte: 2 Smirnoff Ice y el Four Loko"]}, {"d": 31, "out": ["Saraí"], "items": ["Nachos: media bolsa, 1 lata de chili y otra salsa de queso", "Malvaviscos: media bolsa y 50 palillos", "Boquitas: Zambo y 2 bolsas Diana", "Gomitas: 4 bolsas, una de cada tipo", "Vodka y jugo: la otra mitad", "Agua mineral: 2 botellas", "Bebidas aparte: 2 Smirnoff Ice"]}]};
 let cfg=JSON.parse(JSON.stringify(START)),lastCfg=null,pays=[],mode='loading',cfgReady=false,payReady=false,readOnly=false;
 let db=null,cfgDoc=null,dl=null,undoStack=[],toastT=0,wq=Promise.resolve(),saveT=0;
 const $=i=>document.getElementById(i);
@@ -399,6 +416,9 @@ const RO=()=>mode==='guest'?'Entra con tu cuenta de Claude para ver los pagos al
 // Las personas se guardan con su nombre original; cfg.names tiene cómo se muestran.
 const N=p=>cfg.names?.[p]||p;
 const todos=()=>Array.isArray(cfg.todo)?cfg.todo:[];
+
+const nights=()=>cfg.nights||START.nights;
+const crew=n=>{const o=P.filter(p=>n.out.includes(p)).map(N);return `Vienen ${P.length-o.length}`+(o.length?` · No ${o.length>1?'están':'está'} ${list(o)}`:'')};
 
 function receipts(){return BASE.concat(Array.isArray(cfg.extra)?cfg.extra:[])}
 function alloc(total,ws){
@@ -518,11 +538,13 @@ function render(){
   $('status').textContent=mode==='loading'?'Cargando lo guardado…':readOnly?RO():web.edit&&web.up?`Publicado: ${web.up}`:'';
   document.body.classList.toggle('ro',readOnly);
   $('editBox').hidden=!web.on||web.fail;$('goEdit').textContent=web.edit?'Ver como el grupo':'Abrir modo edición';
-  $('editMsg').textContent=web.edit?'Estás en modo edición.':`Cambia nombres, productos, pagos y la lista. El grupo lo ve cuando ${N(HOST)} sube el archivo nuevo.`;
+  $('editMsg').textContent=web.edit?'Estás en modo edición.':`Registra pagos y cambia nombres, productos, la lista y el plan. El grupo lo ve cuando ${N(HOST)} sube el archivo nuevo.`;
   drawTree(m);
 
   $('todo').innerHTML=todos().map(t=>{const by=P.includes(t.by)?t.by:'',id=esc(t.id);
     return `<li class="td"><div><span class="name" style="font-weight:800">${esc(t.n)}</span><small class="${by?'ok':'owe'}">${by?'Lo lleva '+esc(N(by)):'Falta quién lo lleve'}</small></div>${readOnly?'':`<select id="td-${id}" data-act="todo" data-id="${id}" aria-label="Quién lleva ${esc(t.n)}"><option value="">¿Quién?</option>${P.map(p=>`<option value="${esc(p)}"${p===by?' selected':''}>${esc(N(p))}</option>`).join('')}</select><button type="button" class="alt x" id="tx-${id}" data-act="name" data-kind="t" data-id="${id}" aria-label="Editar ${esc(t.n)}">${PEN}</button>`}</li>`}).join('')||'<li class="empty">No falta nada.</li>';
+
+  $('nights').innerHTML=nights().map((n,i)=>`<div class="card"><h3>${esc(n.d)} de diciembre</h3><p class="note">${esc(crew(n))}</p><ul>${n.items.map(t=>{const k=t.indexOf(':');return `<li>${k>0?`<b>${esc(t.slice(0,k+1))}</b>${esc(t.slice(k+1))}`:esc(t)}</li>`}).join('')}</ul><div class="tools rw"><button type="button" class="alt" id="ng-${i}" data-act="night" data-k="${i}">Editar el ${esc(n.d)}</button></div></div>`).join('');
 
   $('pending').innerHTML=m.tr.length?m.tr.map(t=>`<li class="row"><div><span class="name">${esc(N(t.from))}</span><small>le debe a ${esc(N(t.to))}</small></div><div class="end"><span class="num">${money(t.c)}</span><button type="button" class="alt" id="pd-${P.indexOf(t.from)}-${P.indexOf(t.to)}" data-act="pay" data-f="${esc(t.from)}" data-t="${esc(t.to)}" aria-label="Registrar pago de ${esc(N(t.from))} a ${esc(N(t.to))}, ${money(t.c)}">Registrar</button></div></li>`).join(''):`<li class="empty">${settled?'Nadie debe nada.':'Hay productos sin asignar. Revísalos en Productos.'}</li>`;
 
@@ -612,7 +634,7 @@ function fail(e){
   else toast('No se pudo guardar. Intenta de nuevo.');
   render();
 }
-const norm=d=>({shares:d.shares||{},payers:d.payers||{},extra:Array.isArray(d.extra)?d.extra:[],fixed:d.fixed||{},todo:Array.isArray(d.todo)?d.todo:clone(START.todo),names:d.names||{},labels:d.labels||{}});
+const norm=d=>({shares:d.shares||{},payers:d.payers||{},extra:Array.isArray(d.extra)?d.extra:[],fixed:d.fixed||{},todo:Array.isArray(d.todo)?d.todo:clone(START.todo),names:d.names||{},labels:d.labels||{},nights:Array.isArray(d.nights)&&d.nights.length?d.nights:clone(START.nights)});
 const okPays=l=>(Array.isArray(l)?l:[]).filter(x=>x&&typeof x.cents==='number');
 const pack=()=>JSON.stringify({cfg,pays});
 const repack=t=>{try{const d=JSON.parse(t);return JSON.stringify({cfg:norm(d.cfg),pays:d.pays})}catch(e){return''}};
@@ -625,6 +647,8 @@ function local(){
 }
 function sync(){
   const now=pack(),dirty=now!==web.remote,clash=web.remote!==web.base&&dirty;
+  const gh=/^([\w-]+)\.github\.io$/.exec(location.hostname),repo=location.pathname.split('/')[1];
+  $('syUp').hidden=!(gh&&repo&&dirty&&web.sent===now);if(gh&&repo)$('syLink').href=`https://github.com/${gh[1]}/${repo}/upload/main`;
   $('sync').hidden=!web.edit;$('syncBtns').hidden=!dirty;
   $('syncMsg').textContent=!dirty?'Modo edición. Todo lo que ves ya está publicado.'
     :clash?'Lo publicado cambió desde que empezaste a editar. Si subes tu archivo, lo reemplazas.'
@@ -739,7 +763,8 @@ document.addEventListener('click',e=>{
   else if(a==='rmr'){const r=b.dataset.r;if(mutate(()=>{cfg.extra=(cfg.extra||[]).filter(x=>x.id!==r)}))toast('Gasto quitado.',undo)}
   else if(a==='pay')openPay(b.dataset.f,b.dataset.t);
   else if(a==='del')delPay(b.dataset.id);
-  else if(a==='img')openImg(+b.dataset.p);
+  else if(a==='img')openImg(b.dataset.p==='plan'?'plan':+b.dataset.p);
+  else if(a==='night')openNight(+b.dataset.k);
   else if(a==='name')openName(b.dataset.kind,b.dataset.kind==='p'?P[+b.dataset.p]:b.dataset.id);
   else if(a==='fix')openFix(+b.dataset.p);
   else if(a==='person')showPerson(+b.dataset.p);
@@ -769,10 +794,10 @@ function pen(h){
   return{c,x,text,box};
 }
 // Fondo, título y arbolito; devuelve dónde empieza el panel blanco.
-function frame(k,h){
+function frame(k,h,t='Cuenta navideña',sub='24 al 31 de diciembre'){
   const{x,text,box}=k;x.fillStyle='#0e3b2c';x.fillRect(0,0,W,h);x.fillStyle='#ffffff22';
   for(let i=0;i<70;i++){x.beginPath();x.arc((i*197)%W,(i*113)%h,i%3+2,0,7);x.fill()}
-  text('Cuenta navideña',PAD,150,title(96),'#fff');text('24 al 31 de diciembre',PAD,212,font(600,38),'#d6e8dc');
+  text(t,PAD,150,title(96),'#fff');text(sub,PAD,212,font(600,38),'#d6e8dc');
   x.save();x.translate(794,24);x.scale(.72,.72);
   [['#6b3b1f','M138 296h30v38h-30z'],['#1f6b48','M150 168 L285 300 Q150 316 15 300 Z'],['#165436','M150 168 L285 300 Q220 309 150 310 Z'],['#257a52','M150 92 L255 212 Q150 228 45 212 Z'],['#1b5f3e','M150 92 L255 212 Q205 222 150 223 Z'],['#2d8a5d','M150 34 L220 132 Q150 146 80 132 Z'],['#216c47','M150 34 L220 132 Q185 140 150 141 Z'],['#f4c04e','M150 6L156 22 173 22 159 32 165 48 150 38 135 48 141 32 127 22 144 22Z']].forEach(([c,d])=>{x.fillStyle=c;x.fill(new Path2D(d))});
   [[150,104],[110,186],[192,180],[70,276],[150,250],[228,280]].forEach(([a,b],i)=>{x.fillStyle=i%2?'#f4c04e':'#e0384b';x.beginPath();x.arc(a,b,12,0,7);x.fill()});
@@ -819,16 +844,32 @@ function cardAll(m){
   k.text(stamp(),IN,y+40,font(600,28),MUT);
   return{c:k.c,alt:'Cuánto le toca a cada quien. '+P.map(p=>`${N(p)} ${money(m.share[p])}`).join(', ')+'.'};
 }
+// Dibuja dos veces: la primera solo mide el alto.
+function cardPlan(h=0){
+  const k=pen(h||10),R=W-IN,x=k.x;let y=h?frame(k,h,'Plan navideño','24 y 31 de diciembre'):270;
+  const item=(lead,rest,col=INK)=>{
+    k.box(IN,y+22,14,14,7,col);let at=IN+32;y+=42;
+    (lead?lead.split(' ').map(w=>[w,800]):[]).concat(rest.split(' ').filter(Boolean).map(w=>[w,400])).forEach(([w,b])=>{
+      x.font=font(b,34);const ww=x.measureText(w).width;if(at+ww>R&&at>IN+32){at=IN+32;y+=44}
+      k.text(w,at,y,font(b,34),INK,{max:R-at});at+=ww+9});y+=14};
+  nights().forEach((n,i)=>{y+=i?46:20;k.text(n.d+' de diciembre',IN,y+64,title(60),'#b01a2b');k.text(crew(n),IN,y+112,font(700,32),MUT,{max:R-IN});y+=126;
+    n.items.forEach(t=>{const c=t.indexOf(':');item(c>0?t.slice(0,c+1):'',c>0?t.slice(c+1):t,GC[0])})});
+  const need=todos();
+  if(need.length){y+=40;k.box(IN,y,R-IN,3,0,'#d5dfd8');k.text('Qué falta llevar',IN,y+72,title(56),'#b01a2b');y+=92;
+    need.forEach(t=>{const by=P.includes(t.by);item(t.n+':',by?N(t.by):'¿quién lo lleva?',by?GC[0]:'#cf2235')})}
+  k.text(stamp(),IN,y+58,font(600,28),MUT);y+=92+PAD;
+  return h?{c:k.c,alt:'Plan navideño. '+nights().map(n=>`${n.d} de diciembre. ${crew(n)}. ${n.items.join('. ')}.`).join(' ')+(need.length?' Falta llevar: '+need.map(t=>t.n+(P.includes(t.by)?` (${N(t.by)})`:'')).join(', ')+'.':'')}:cardPlan(Math.ceil(y));
+}
 let shot=null;
 async function openImg(i){
-  const m=model(),p=P[i],who=p?N(p):'todos';
+  const m=model(),plan=i==='plan',p=P[i],who=plan?'plan':p?N(p):'todos';
   await Promise.race([Promise.all(['700 96px "Mountains of Christmas"','400 32px Nunito','600 32px Nunito','700 32px Nunito','800 32px Nunito'].map(f=>document.fonts.load(f,'ñáé'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
-  const{c,alt}=p?cardOne(m,p):cardAll(m),blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const{c,alt}=plan?cardPlan():p?cardOne(m,p):cardAll(m),blob=await new Promise(r=>c.toBlob(r,'image/png'));
   if(!blob){toast('No se pudo crear la imagen.');return}
   const name='cuenta-navidena-'+(who.normalize('NFD').replace(/[^A-Za-z0-9]+/g,(s)=>/^[\u0300-\u036f]+$/.test(s)?'':'-').replace(/^-+|-+$/g,'').toLowerCase()||'persona')+'.png';
   if(shot)URL.revokeObjectURL(shot.url);
   shot={file:new File([blob],name,{type:'image/png'}),url:URL.createObjectURL(blob)};
-  $('imgT').textContent=p?'Imagen de '+who:'Imagen de todos';$('imgPrev').src=shot.url;$('imgPrev').alt=alt;$('imgMsg').textContent='';
+  $('imgT').textContent=plan?'Imagen del plan':p?'Imagen de '+who:'Imagen de todos';$('imgPrev').src=shot.url;$('imgPrev').alt=alt;$('imgMsg').textContent='';
   let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[shot.file]})}catch(e){}
   $('imgShare').hidden=!can;$('imgDown').hidden=!dl;$('imgDown').className=can?'alt':'gold';
   if(!can&&!dl)$('imgMsg').textContent='Mantén presionada la imagen para guardarla.';
@@ -838,6 +879,17 @@ $('imgShare').onclick=async()=>{try{await navigator.share({files:[shot.file]})}c
 $('imgDown').onclick=async()=>{try{await dl.save({filename:shot.file.name,data:shot.file});$('imgMsg').textContent=web.on?'Descarga iniciada.':''}catch(e){$('imgMsg').textContent='No se descargó.'}};
 
 // ---- Cambiar nombres de personas, productos y cosas por llevar ----
+let ngI=0;
+function openNight(i){
+  if(blocked())return;ngI=i;const n=nights()[i];$('ngT').textContent=n.d+' de diciembre';
+  $('ngWho').innerHTML=P.map((p,j)=>`<button type="button" class="chip" data-j="${j}" aria-pressed="${!n.out.includes(p)}">${esc(N(p))}</button>`).join('');
+  $('ng-in').value=n.items.join('\n');openDlg($('ngDlg'),$('ngWho').firstChild);
+}
+$('ngWho').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+$('ngForm').addEventListener('submit',e=>{e.preventDefault();
+  const out=[...$('ngWho').children].filter(b=>b.getAttribute('aria-pressed')!=='true').map(b=>P[+b.dataset.j]),items=$('ng-in').value.split('\n').map(t=>t.trim()).filter(Boolean),i=ngI;
+  $('ngDlg').close();if(mutate(()=>{cfg.nights=nights().map((n,k)=>k===i?{...n,out,items}:n)}))toast(`Plan del ${nights()[i].d} guardado.`,undo);
+});
 let ren=null;
 function openName(kind,id){
   if(blocked())return;clearErr('nm-err','nm-in');

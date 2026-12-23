@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T20:14:00.000Z",
+  "actualizado": "2026-12-23T20:41:30.000Z",
   "cfg": {
     "shares": {},
     "payers": {},
@@ -33,8 +33,58 @@
         "id": "t5",
         "n": "Bolsa de nachos (regalada)",
         "by": "Mateo"
+      },
+      {
+        "id": "t6",
+        "n": "Otra salsa de queso para el 31",
+        "by": ""
+      }
+    ],
+    "names": {},
+    "labels": {},
+    "nights": [
+      {
+        "d": 24,
+        "out": [
+          "Josué"
+        ],
+        "items": [
+          "Nachos: media bolsa, 1 lata de chili y la salsa de queso",
+          "Malvaviscos: media bolsa y 50 palillos",
+          "Boquitas: Big Mix y 2 bolsas Diana",
+          "Gomitas: 4 bolsas, una de cada tipo",
+          "Vodka y jugo: la mitad",
+          "Agua mineral: 1 botella",
+          "Bebidas aparte: 2 Smirnoff Ice y el Four Loko"
+        ]
+      },
+      {
+        "d": 31,
+        "out": [
+          "Saraí"
+        ],
+        "items": [
+          "Nachos: media bolsa, 1 lata de chili y otra salsa de queso",
+          "Malvaviscos: media bolsa y 50 palillos",
+          "Boquitas: Zambo y 2 bolsas Diana",
+          "Gomitas: 4 bolsas, una de cada tipo",
+          "Vodka y jugo: la otra mitad",
+          "Agua mineral: 2 botellas",
+          "Bebidas aparte: 2 Smirnoff Ice"
+        ]
       }
     ]
   },
-  "pagos": []
+  "pagos": [
+    {
+      "id": "anderson-1",
+      "from": "Anderson",
+      "to": "Mateo",
+      "cents": 100,
+      "method": "Efectivo",
+      "date": "2026-12-23",
+      "note": "",
+      "ts": 1798058490218
+    }
+  ]
 }
