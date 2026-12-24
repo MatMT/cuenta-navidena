@@ -35,3 +35,7 @@ python3 -m http.server 4829
 ```
 
 Luego abre `http://localhost:4829/?editar`. Si abres el archivo con doble clic, no puede leer `datos.json`.
+
+## Noche
+
+La sección Noche tiene el vaso en corte, la agenda y el reparto del vodka. Se cambian en `index.html`: recetas en `REC`, horas en `TIMES`, actividades en `agenda()`, vasitos del impostor en `kindsOf` y cantidades de la lista en `STK`. Lo que cada quien marca en Cuántos se guarda solo en su navegador (`cuentaNavidadBar`), igual que el sorteo del impostor (`cuentaNavidadImpostor`).

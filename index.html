@@ -44,7 +44,7 @@ label,legend{font-size:.95rem;font-weight:700}
 label>input,label>select{margin-top:4px;font-weight:400}
 
 .top{background:var(--pine);color:#fff;padding-block:14px}
-nav{position:fixed;inset:auto 0 0;z-index:8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px #0002}
+nav{position:fixed;inset:auto 0 0;z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px #0002}
 nav a{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:700;font-size:.82rem}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{background:var(--soft);color:var(--redt)}
@@ -152,6 +152,69 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .seg span{display:grid;place-items:center;min-height:48px;border:1.5px solid var(--edge);border-radius:12px;padding:4px}
 .seg input:checked+span{background:var(--pine2);border-color:var(--pine2);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--soft);border-radius:16px;margin-bottom:18px;max-width:560px}
+.tabs button{background:none;border-color:transparent;color:var(--mute);padding:8px 2px;border-radius:12px;font-size:.95rem}
+.tabs [aria-pressed=true]{background:var(--card);color:var(--redt);box-shadow:0 1px 5px #0003}
+.sh{font-size:1.3rem;margin:0 0 14px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin-bottom:14px}
+.recs button{display:grid;justify-items:center;align-content:end;gap:6px;padding:10px 0 8px;font-size:.77rem;line-height:1.15;background:var(--card);border:2px solid var(--line);color:var(--ink);min-height:92px}
+.recs svg{height:44px;width:44px;display:block}
+.recs span{display:grid;place-items:center;min-height:2.3em}
+.recs [aria-pressed=true]{border-color:var(--red);background:var(--soft)}
+.glass{padding:14px;display:grid;gap:14px;align-items:center}
+#cup{display:block;width:100%;max-width:480px;margin:auto}
+#cup text{font:700 13px Nunito,system-ui,sans-serif;fill:var(--ink)}#cup .q{font-weight:400;font-size:12px;fill:var(--mute)}
+.vzs{font-weight:700;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.ing li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ing li:first-child{border:0}.ing small,.stock small,.makes small{display:block;font-size:.9rem;line-height:1.35;color:var(--mute)}.ing b{font-weight:800}
+.st{display:flex;gap:6px;align-items:center}.st button{width:48px;padding:0;font-size:1.4rem;line-height:1}
+.st output{min-width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.sw{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--edge)}
+.left{display:flex;gap:14px;align-items:center;padding:14px 16px;margin-bottom:20px}
+.left>b{flex:none;font-size:3rem;line-height:1;font-weight:800;color:var(--redt);font-variant-numeric:tabular-nums}
+.stock li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 12px;min-height:66px}
+.stock label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;cursor:pointer;font-size:1rem;font-weight:800}
+.stock small{font-weight:400}
+.stock input{width:28px;height:28px;min-height:0;margin:0;padding:0;accent-color:#18573f}
+.makes li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px}
+.makes .n{font-size:1.7rem;line-height:1;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.makes .n.z{color:var(--mute)}.makes .miss{color:var(--redt);font-weight:700}
+.makes .st{gap:2px}.makes .st button{width:44px}.makes li.hd{padding-block:8px;font-size:.85rem;font-weight:700;color:var(--mute)}
+ol{margin:0;padding:0;list-style:none}
+.lead{color:var(--mute);margin-bottom:16px;line-height:1.55}
+.nsel{grid-template-columns:repeat(2,minmax(0,1fr));max-width:400px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:28px;max-width:760px}
+.stats li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;font-size:.9rem;line-height:1.3;color:var(--mute)}
+.stats b{display:block;font-size:1.8rem;line-height:1.1;margin-bottom:4px;font-weight:800;color:var(--redt);font-variant-numeric:tabular-nums}
+.time li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-bottom:34px;position:relative}
+.time li:not(:last-child)::before{content:"";position:absolute;left:23px;top:52px;bottom:4px;width:2px;background:var(--line)}
+.time .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--pine2);color:#fff}
+.time .al .ic{background:var(--red)}
+.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.time .num{color:var(--redt);font-size:1rem}
+.time h3{font-size:1.25rem;margin:1px 0 6px}
+.time p{color:var(--mute);line-height:1.55}
+.time .now .ic{outline:3px solid var(--gold);outline-offset:3px}.time .now .num::after{content:"Ahora";margin-left:10px;padding:2px 10px;border-radius:9px;background:var(--gold);color:#2b1c00;font-size:.85rem}
+.drk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.drk>span{display:grid;grid-template-columns:36px auto;column-gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px}
+.drk svg{width:36px;height:36px;grid-row:1/3}.drk b{font-size:1.2rem;line-height:1.1;font-weight:800}.drk small{font-size:.85rem;color:var(--mute);line-height:1.2}
+.tag{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:10px;font-size:.9rem;font-weight:800;background:light-dark(#fbe3e5,#4a1c23);color:var(--redt)}
+.tag.no{background:light-dark(#dff0e6,#17402e);color:var(--ok)}
+.steps{counter-reset:s;display:grid;gap:20px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px}
+.steps li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pine2);color:#fff;font-weight:800}
+.steps b,.facts2 b{font-weight:800;font-size:1.05rem}.steps span,.facts2 span{grid-column:2;color:var(--mute);line-height:1.5}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.kinds li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;display:grid;justify-items:center;text-align:center;gap:2px}
+.kinds svg{width:60px;height:60px}.kinds small{color:var(--mute);font-size:.85rem;line-height:1.3}
+.tip{margin-top:22px;padding:14px 16px;border-radius:14px;background:light-dark(#fff3d1,#3a2f12);line-height:1.5}
+.facts2{display:grid;gap:16px}.facts2 li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline}.facts2 b{color:var(--redt)}
+.deal{padding:18px 16px}.deal .rnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px;margin-bottom:18px}
+.deal .rnd button{padding:8px 0}.deal .rnd [aria-pressed=true]{background:var(--pine2);border-color:var(--pine2);color:#fff}
+.deal .who{font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:14px}.deal .who small{display:block;font-size:.95rem;font-weight:600;color:var(--mute);margin-bottom:2px}
+.deal li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-weight:800}.deal li svg{width:40px;height:40px}.deal li span{font-weight:600;color:var(--mute)}
+.deal .tools{margin-top:14px}
+.vt{width:100%;border-collapse:collapse}.vt th,.vt td{text-align:left;padding:10px 14px;border-top:1px solid var(--line)}.vt thead th{border:0;font-size:.9rem;color:var(--mute)}.vt td{font-weight:800;font-variant-numeric:tabular-nums}
 .err{color:var(--redt);font-weight:700}.err:empty{display:none}
 [aria-invalid=true]{border:2px solid var(--redt)}
 
@@ -159,7 +222,8 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .toast.off{visibility:hidden}
 
 @media(max-width:759px){.head .tools{flex-basis:100%!important}}
-@media(max-width:359px){form,.seg,.rc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:399px){nav{padding-inline:2px}nav a{font-size:.75rem}}
+@media(max-width:359px){.facts2 li{grid-template-columns:minmax(0,1fr);gap:0}form,.seg,.rc{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:760px){
  .top{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:10px}
  nav{position:static;display:flex;gap:4px;background:none;border:0;box-shadow:none;padding:0}
@@ -168,14 +232,18 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  main{padding-bottom:40px}.view{padding-block:36px}
  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;padding-block:22px 30px}
  .hero button{width:auto}
+ .glass{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:20px}
+ .recs{max-width:860px}
+ #agenda{max-width:760px}
+ #np-juegos .two{gap:56px}
  .two,.people,.cats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .two{gap:32px}
  dialog{margin:auto;width:500px;border-radius:24px}.sheet{padding:22px}
  .toast{bottom:24px}
 }
-@media(min-width:760px) and (max-width:900px){.top h1{font-size:1.6rem}nav svg{display:none}}
+@media(min-width:760px) and (max-width:1000px){.top h1{font-size:1.6rem}nav svg{display:none}nav a{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.chip[aria-pressed=true],nav a[aria-current],.seg input:checked+span{border:3px solid Highlight}}
+@media(forced-colors:active){.chip[aria-pressed=true],.tabs [aria-pressed=true],.deal [aria-pressed=true],.recs [aria-pressed=true],nav a[aria-current],.seg input:checked+span{border:3px solid Highlight}}
 </style>
 </head>
 <body>
@@ -185,6 +253,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   <h1>Cuenta navideña</h1>
   <nav aria-label="Secciones">
     <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l5 6h-3l3 4H5l3-4H5l5-6H7zM12 19v3"/></svg>Inicio</a>
+    <a href="#noche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-2 17H7zM6 11h12M14 4l2-3"/></svg>Noche</a>
     <a href="#personas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 010 6.400M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>Personas</a>
     <a href="#productos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9l3-6M16 9l-3-6M10 13v3M14 13v3"/></svg>Productos</a>
     <a href="#cierre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 10l2 2 4-4"/></svg>Cierre</a>
@@ -245,6 +314,92 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   <div class="pad" style="padding-bottom:24px">
     <div class="head"><h2>Plan del 24 y 31</h2><button type="button" class="alt" id="imPlan" data-act="img" data-p="plan">Imagen del plan</button></div>
     <div class="two plan" id="nights"></div>
+  </div>
+</section>
+
+<section id="v-noche" class="view pad" aria-labelledby="h-noche" hidden>
+  <div class="head" style="margin-bottom:12px"><h2 id="h-noche" tabindex="-1">La madrugada</h2></div>
+  <div class="tabs" role="group" aria-label="Partes de la madrugada" id="ntabs">
+    <button type="button" id="nt-recetas" data-act="ntab" data-k="recetas" aria-pressed="true">Recetas</button><button type="button" id="nt-cuantos" data-act="ntab" data-k="cuantos" aria-pressed="false">Cuántos</button><button type="button" id="nt-agenda" data-act="ntab" data-k="agenda" aria-pressed="false">Agenda</button><button type="button" id="nt-juegos" data-act="ntab" data-k="juegos" aria-pressed="false">Juegos</button>
+  </div>
+
+  <div id="np-recetas">
+    <div class="recs" role="group" aria-label="Elige una receta" id="recs"></div>
+    <div class="card glass">
+      <svg id="cup" viewBox="-20 6 362 256" role="img"></svg>
+      <div><h3 id="vzT" style="font-size:1.3rem"></h3><p class="note" id="vzN"></p>
+        <p class="vzs" id="vzS" role="status"></p>
+        <ul class="ing" id="vzL"></ul>
+        <div class="tools"><button type="button" class="alt" id="vzR">Volver a la receta</button></div></div>
+    </div>
+    <p class="note" style="margin-top:10px">El vaso está cortado a la mitad y muestra cada cosa antes de revolver. Un vasito es el de 2 oz.</p>
+  </div>
+
+  <div id="np-cuantos" hidden>
+    <div class="card left"><b id="bvN">0</b><div><strong>medidas de vodka te quedan</strong><p class="note" id="bvS"></p></div></div>
+    <div class="two">
+      <div>
+        <h3 class="sh">1. Marca lo que tienes</h3>
+        <ul class="card stock" id="stock"></ul>
+      </div>
+      <div>
+        <h3 class="sh">2. Esto es lo que te sale</h3>
+        <ul class="card makes" id="makes"></ul>
+        <p class="note" style="margin-top:10px">Cada número es si solo preparas ese trago, porque comparten el vodka y el jugo. Cuando sirvas uno, toca + y los demás se ajustan. Se guarda solo en este teléfono.</p>
+        <div class="tools"><button type="button" class="alt" id="bzR">Poner servidos en cero</button></div>
+      </div>
+      <div>
+        <h3 class="sh">Vodka para cada quien</h3>
+        <div class="card"><table class="vt"><thead><tr><th scope="col">Medidas</th><th scope="col">24</th><th scope="col">31</th><th scope="col">Se lleva</th></tr></thead><tbody id="vodka"></tbody></table></div>
+      </div>
+      <div>
+        <h3 class="sh">Cómo se usan</h3>
+        <ul class="facts2">
+          <li><b>1 medida</b><span>Es 1 oz: medio vasito, o 2 cucharadas.</span></li>
+          <li><b id="fq"></b><span>Por noche, como tope: 1 en el brindis o en las gomitas, y el resto en el impostor.</span></li>
+          <li><b>1½ medidas</b><span>Lo que cuenta una Smirnoff Ice.</span></li>
+          <li><b>3 a 5 medidas</b><span>Lo que cuenta un Four Loko. Elige eso o el vodka.</span></li>
+        </ul>
+        <p class="tip"><b>Quien toma no maneja.</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="np-agenda" hidden>
+    <div class="tabs nsel" role="group" aria-label="Qué noche"><button type="button" id="na-0" data-act="nsel" data-k="0" data-id="na">Noche del 24</button><button type="button" id="na-1" data-act="nsel" data-k="1" data-id="na">Noche del 31</button></div>
+    <ul class="stats" id="agS"></ul>
+    <ol class="time" id="agenda"></ol>
+  </div>
+
+  <div id="np-juegos" hidden>
+    <div class="two">
+      <div>
+        <h3 class="sh">Impostor de bebidas</h3>
+        <p class="lead">Unos vasitos llevan vodka y otros no, pero se ven iguales. Descubran quién tiene el cargado.</p>
+        <ul class="kinds" id="kinds"></ul>
+        <ol class="steps">
+          <li><b>Una persona mezcla</b><span>Cambia en cada ronda. Como sabe qué hay en cada vasito, en esa ronda no toma.</span></li>
+          <li><b>Reparte en secreto</b><span>Mira en “Quién mezcla” qué le toca a cada quien.</span></li>
+          <li><b>Todos disimulan</b><span>Prueban y dicen: “es solo jugo”.</span></li>
+          <li><b>Voten</b><span id="impWho"></span></li>
+          <li><b>Punto</b><span>Si la mayoría no descubre el cargado, quien lo tenía gana un punto.</span></li>
+        </ol>
+        <p class="tip"><b>Sin sorpresas.</b> Quien no quiere alcohol juega con jugo, y nadie toma sin saber que puede llevar.</p>
+      </div>
+      <div>
+        <h3 class="sh">Quién mezcla en cada ronda</h3>
+        <p class="lead">Usen un solo teléfono, porque el sorteo es distinto en cada uno.</p>
+        <div class="tabs nsel" role="group" aria-label="Qué noche"><button type="button" id="nj-0" data-act="nsel" data-k="0" data-id="nj">Noche del 24</button><button type="button" id="nj-1" data-act="nsel" data-k="1" data-id="nj">Noche del 31</button></div>
+        <div class="card deal" id="deal"></div>
+        <h3 class="sh" style="margin-top:36px">Gomitas con vodka</h3>
+        <ol class="steps">
+          <li><b>Un vasito por persona</b><span>10 ositos y 1 medida de vodka. Así todos llevan lo mismo.</span></li>
+          <li><b>A la refri, 3 horas o más</b><span>Tapado. Con más tiempo absorben más vodka.</span></li>
+          <li><b>Escribe “CON VODKA”</b><span>Guárdalas lejos de las gomitas normales.</span></li>
+          <li><b>Cómelas despacio</b><span>El vasito cuenta como 1 medida y el efecto tarda. Reemplaza al vodka del brindis.</span></li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -555,6 +710,7 @@ function render(){
 
   $('nights').innerHTML=nights().map((n,i)=>`<div class="card"><h3>${esc(n.d)} de diciembre</h3><p class="note">${esc(crew(n))}</p><ul>${n.items.map(t=>{const k=t.indexOf(':');return `<li>${k>0?`<b>${esc(t.slice(0,k+1))}</b>${esc(t.slice(k+1))}`:esc(t)}</li>`}).join('')}</ul><div class="tools rw"><button type="button" class="alt" id="ng-${i}" data-act="night" data-k="${i}">Editar el ${esc(n.d)}</button></div></div>`).join('');
 
+  drawNight();drawBar();
   $('pending').innerHTML=m.tr.length?m.tr.map(t=>`<li class="row"><div><span class="name">${esc(N(t.from))}</span><small>le debe a ${esc(N(t.to))}</small></div><div class="end"><span class="num">${money(t.c)}</span><button type="button" class="alt" id="pd-${P.indexOf(t.from)}-${P.indexOf(t.to)}" data-act="pay" data-f="${esc(t.from)}" data-t="${esc(t.to)}" aria-label="Registrar pago de ${esc(N(t.from))} a ${esc(N(t.to))}, ${money(t.c)}">Registrar</button></div></li>`).join(''):`<li class="empty">${settled?'Nadie debe nada.':'Hay productos sin asignar. Revísalos en Productos.'}</li>`;
 
   const pl=[...pays].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
@@ -730,7 +886,197 @@ function delPay(id){
   toast(`Pago de ${N(p.from)} quitado.`,()=>addPay(p));
 }
 
-const VIEWS=['inicio','personas','productos','cierre'];
+// Noche: vaso en corte, agenda y reparto. ml = volumen; los sólidos (hielo, ositos) se cuentan por pieza.
+const ING={
+ hielo:{n:'Hielo',c:'#dff1fb',u:25,one:'cubo',many:'cubos',step:25,max:250},
+ osito:{n:'Ositos de gomita',c:'#e2588c',u:2,one:'osito',many:'ositos',step:2,max:30},
+ vodka:{n:'Vodka',c:'#a98ae0',step:15,max:60},
+ jugo:{n:'Jugo de arándano',s:'Arándano',c:'#a51d52',step:15,max:300},
+ mineral:{n:'Agua mineral',s:'Mineral',c:'#8fd6dc',step:30,max:300},
+ soda:{n:'Soda de limón',s:'Soda',c:'#d9df6a',step:30,max:300},
+ agua:{n:'Agua sin gas',s:'Agua',c:'#8db9ea',step:5,max:60},
+ limon:{n:'Limón',c:'#5da845',step:5,max:30}};
+const REC={
+ nochebuena:{n:'Nochebuena',cup:16,t:'La del brindis. Hielo primero y limón al final.',i:{hielo:150,vodka:30,jugo:150,limon:10}},
+ burbujas:{n:'Arándano con burbujas',m:'Burbujas',cup:16,t:'Usa la mitad del jugo. Echa el agua mineral al final para que no pierda gas.',i:{hielo:150,vodka:30,jugo:75,mineral:90,limon:10}},
+ limon:{n:'Limón fresco',m:'Limón',cup:16,t:'No gasta jugo de arándano.',i:{hielo:150,vodka:30,soda:150,limon:10}},
+ nieve:{n:'Nieve roja, sin alcohol',m:'Nieve roja',cup:16,t:'Se ve igual que las otras. Ponle un osito de adorno.',i:{hielo:150,jugo:120,mineral:90,limon:10}},
+ solo:{n:'Impostor: solo jugo',m:'Solo jugo',cup:2,t:'1 por ronda. El agua hace que tenga el mismo color.',i:{jugo:20,agua:30}},
+ mezcla:{n:'Impostor: mezcla',m:'Mezcla',cup:2,t:'1 por ronda, con media medida.',i:{vodka:15,jugo:20,agua:15}},
+ cargado:{n:'Impostor: cargado',m:'Cargado',cup:2,t:'1 por ronda, con una medida completa.',i:{vodka:30,jugo:20}},
+ gomitas:{n:'Gomitas con vodka',m:'Gomitas',cup:2,t:'Un vasito por persona. Al remojarse crecen, por eso queda espacio.',i:{osito:20,vodka:30}}};
+// Medidas interiores en cm de un vaso típico; k ajusta el volumen para que lleno dé su capacidad.
+const CUP={16:{a:5.8,b:9,h:11,ml:473,px:20,ticks:[4,8,12,16]},2:{a:3,b:4.5,h:5,ml:59,px:44,ticks:[.5,1,1.5,2]}};
+let rec='nochebuena',mix={...REC.nochebuena.i};
+const volAt=(c,h)=>{const d=c.a+(c.b-c.a)*h/c.h,f=(h,d)=>h*(c.a*c.a+c.a*d+d*d);return c.ml*f(h,d)/f(c.h,c.b)};
+const hAt=(c,v)=>{let l=0,r=c.h;for(let i=0;i<30;i++){const m=(l+r)/2;volAt(c,m)<v?l=m:r=m}return l};
+const frac=x=>{const w=Math.floor(x+1e-6),q=Math.round((x-w)*4);return q===4?String(w+1):(w||!q?w:'')+['','¼','½','¾'][q]};
+const pl=(t,o,m)=>t+' '+(t==='1'||/^[¼½¾]$/.test(t)?o:m);
+function amt(k,ml,cup){
+  const g=ING[k];if(g.u)return pl(String(Math.round(ml/g.u)),g.one,g.many);
+  if(!ml)return 'nada';
+  const spoon=ml<15||ml%15?pl(frac(ml/5),'cucharadita','cucharaditas'):pl(frac(ml/15),'cucharada','cucharadas');
+  return (cup===2||ml<30?spoon:pl(frac(ml/60),'vasito','vasitos'))+` · ${ml} mL`;
+}
+// Vaso rojo por fuera y blanco por dentro: pared, base y borde.
+const cupBody=(cx,by,b,t,h,w=9)=>`<path d="M${cx-t-w} ${by-h}L${cx-b-w} ${by+w}H${cx+b+w}L${cx+t+w} ${by-h}Z" fill="#d4202c"/><path d="M${cx-t} ${by-h}L${cx-b} ${by}H${cx+b}L${cx+t} ${by-h}Z" fill="#f4f1ec"/><rect x="${cx-t-w-3}" y="${by-h-3}" width="${w+3}" height="7" rx="3.5" fill="#ef4450"/><rect x="${cx+t}" y="${by-h-3}" width="${w+3}" height="7" rx="3.5" fill="#ef4450"/>`;
+// Acepta el nombre de una receta o un objeto {cup,i}.
+function mini(k){
+  const R=REC[k]||k,c=CUP[R.cup],px=R.cup===16?3.4:5.2,W=h=>(c.a+(c.b-c.a)*h/c.h)*px/2,by=42,ks=Object.keys(R.i),lq=ks.filter(i=>!ING[i].u);
+  const tot=ks.reduce((a,i)=>a+R.i[i],0),lv=lq.reduce((a,i)=>a+R.i[i],0);let v=0;
+  return `<svg viewBox="0 0 46 46" aria-hidden="true">${cupBody(23,by,W(0),W(c.h),c.h*px,2.4).replace(/<rect.*$/,'')}${lq.map(i=>{const a=hAt(c,v);v+=R.i[i]*tot/lv;const b=hAt(c,v);return `<path d="M${23-W(a)} ${by-a*px}L${23-W(b)} ${by-b*px}H${23+W(b)}L${23+W(a)} ${by-a*px}Z" fill="${ING[i].c}"/>`}).join('')}</svg>`;
+}
+function drawCup(){
+  const R=REC[rec],c=CUP[R.cup],px=c.px,cx=134,by=246,Y=h=>by-h*px,W=h=>(c.a+(c.b-c.a)*h/c.h)*px/2;
+  const ks=Object.keys(mix).filter(k=>mix[k]>0),liq=ks.filter(k=>!ING[k].u),sol=ks.filter(k=>ING[k].u);
+  const sv=sol.reduce((a,k)=>a+mix[k],0),lv=liq.reduce((a,k)=>a+mix[k],0),tot=sv+lv,top=hAt(c,Math.min(tot,c.ml));
+  let v=0,o='',lab=[];
+  // El hielo sube el nivel: cada líquido ocupa su parte del total, en el orden en que se echa.
+  liq.forEach(k=>{const h0=hAt(c,Math.min(v,c.ml));v+=mix[k]*tot/lv;const h1=hAt(c,Math.min(v,c.ml));
+    o+=`<path d="M${cx-W(h0)} ${Y(h0)}L${cx-W(h1)} ${Y(h1)}H${cx+W(h1)}L${cx+W(h0)} ${Y(h0)}Z" fill="${ING[k].c}"/>`;
+    if(k==='mineral'||k==='soda')for(let i=0;i<9;i++){const y=Y(h0)-(Y(h0)-Y(h1))*((i*37%90+5)/100);o+=`<circle cx="${cx-W(h0)*.85+W(h0)*1.7*((i*53%100)/100)}" cy="${y}" r="${1.5+i%3}" fill="#fff" opacity=".75"/>`}
+    lab.push({k,y:(Y(h0)+Y(h1))/2,h:(h0+h1)/2})});
+  sol.forEach(k=>{const g=ING[k],n=Math.round(mix[k]/g.u),z=k==='hielo'?40:22,H=Math.max(top*px-z,0);
+    for(let i=0;i<n;i++){const f=n>1?i/(n-1):0,y=by-z/2-3-H*f,w=Math.max(W((by-y)/px)-z*.72,0),x=cx+w*[-.9,.75,-.1,.95,-.65,.3][i%6],a=(i*41)%50-25;
+      o+=k==='hielo'?`<rect x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" rx="7" transform="rotate(${a} ${x} ${y})" fill="#fff" fill-opacity=".42" stroke="#fff" stroke-width="1.5"/>`
+       :`<g transform="translate(${x} ${y}) rotate(${a})" fill="${['#e23d5b','#f0a42c','#4fae52','#f3d34a'][i%4]}" stroke="#0004"><circle cx="-4" cy="-8" r="2.5"/><circle cx="4" cy="-8" r="2.5"/><circle cy="-5" r="5"/><ellipse cy="4" rx="6" ry="7"/></g>`}
+    lab.unshift({k,y:lv?Y(top)+6:Y(top/2),h:lv?top:top/2})});
+  lab.sort((a,b)=>b.y-a.y);const gap=31;
+  lab.forEach((l,i)=>{l.t=Math.min(l.y,i?lab[i-1].t-gap:238)});
+  if(lab.length&&lab.at(-1).t<16){lab.at(-1).t=16;for(let i=lab.length-2;i>=0;i--)lab[i].t=Math.max(lab[i].t,lab[i+1].t+gap)}
+  const ticks=c.ticks.map(t=>{const h=hAt(c,t/c.ticks.at(-1)*c.ml),x=cx-W(h);return `<path d="M${x-17} ${Y(h)}H${x-11}" stroke="var(--ink)" stroke-width="1.5"/><path d="M${x+2} ${Y(h)}H${x+12}" stroke="#13231c" stroke-width="1.5"/><text x="${x-20}" y="${Y(h)+4}" text-anchor="end">${frac(t)} oz</text>`}).join('');
+  const short=k=>{const g=ING[k];return g.u?amt(k,mix[k]):mix[k]+' mL'};
+  $('cup').innerHTML=cupBody(cx,by,W(0),W(c.h),c.h*px)+o+`<path d="M${cx-W(c.h)} ${Y(c.h)}L${cx-W(0)} ${by}H${cx+W(0)}L${cx+W(c.h)} ${Y(c.h)}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`+ticks+
+    lab.map(l=>`<path d="M${cx+W(l.h)-10} ${l.y}L240 ${l.t}H244" fill="none" stroke="var(--edge)" stroke-width="1.5"/><circle cx="${cx+W(l.h)-10}" cy="${l.y}" r="3" fill="var(--ink)" stroke="#fff"/><text x="248" y="${l.t-1}">${ING[l.k].s||(l.k==='osito'?'Ositos':ING[l.k].n)}</text><text class="q" x="248" y="${l.t+13}">${short(l.k)}</text>`).join('');
+  $('cup').setAttribute('aria-label',`Vaso de ${R.cup} oz en corte. De abajo hacia arriba: ${liq.map(k=>ING[k].n+' '+amt(k,mix[k],R.cup)).join(', ')||'sin líquido'}.${sol.length?' Con '+sol.map(k=>amt(k,mix[k])).join(' y ')+'.':''}`);
+  const over=tot>c.ml*.93,md=(mix.vodka||0)/30,oz=Math.round(tot/c.ml*R.cup*2)/2;
+  $('vzS').textContent=(over?'Se puede derramar: quita un poco. ':`Llega a la marca de ${frac(oz)} oz. `)+(md?`Lleva ${pl(frac(md),'medida','medidas')} de vodka.`:'No lleva alcohol.')+(tot?` Te ${canMake(need(mix,R.cup)).n===1?'sale':'salen'} ${canMake(need(mix,R.cup)).n}.`:'');
+  $('vzS').className='vzs'+(over||md>1?' warn':'');
+}
+function drawRec(){
+  const R=REC[rec];
+  $('recs').innerHTML=Object.entries(REC).map(([k,x])=>`<button type="button" id="rec-${k}" data-act="rec" data-k="${k}" aria-pressed="${k===rec}" aria-label="${x.n}, vaso de ${x.cup} oz">${mini(k)}<span>${x.m||x.n}</span></button>`).join('');
+  $('vzT').textContent=R.n;$('vzN').textContent=R.t;
+  $('vzL').innerHTML=Object.keys(R.i).map(k=>`<li><i class="sw" style="background:${ING[k].c}"></i><div><b>${ING[k].n}</b><small id="vza-${k}"></small></div><div class="st"><button type="button" class="alt" id="vzm-${k}" data-act="vz" data-k="${k}" data-d="-1" aria-label="Menos ${ING[k].n.toLowerCase()}">−</button><button type="button" class="alt" id="vzp-${k}" data-act="vz" data-k="${k}" data-d="1" aria-label="Más ${ING[k].n.toLowerCase()}">+</button></div></li>`).join('');
+  drawMix();
+}
+function drawMix(){const R=REC[rec];
+  Object.keys(R.i).forEach(k=>{$('vza-'+k).textContent=amt(k,mix[k],R.cup)});
+  $('vzR').disabled=Object.keys(R.i).every(k=>mix[k]===R.i[k]);drawCup();
+}
+function pickRec(k){rec=k;mix={...REC[k].i};drawRec();$('rec-'+k).focus({preventScroll:true})}
+function stepIng(k,d){const g=ING[k],st=REC[rec].cup===2&&!g.u?5:g.step;mix[k]=Math.max(0,Math.min(g.max,mix[k]+d*st));drawMix()}
+$('vzR').onclick=()=>{mix={...REC[rec].i};drawMix();$('rec-'+rec).focus({preventScroll:true})};
+// Cuántos salen: lo que hay (q en unidades de u mL; null = sin contar, no limita) y lo ya servido.
+const STK={
+ vodka:{n:'Vodka',a:'el vodka',u:1,q:750,step:150,t:q=>q+' mL'},
+ jugo:{n:'Jugo de arándano',a:'el jugo',u:1,q:2830,step:250,t:q=>(q/1000).toFixed(2)+' L'},
+ mineral:{n:'Agua mineral',a:'el agua mineral',u:500,q:3,step:1,t:q=>pl(String(q),'botella','botellas')+' de 500 mL'},
+ soda:{n:'Soda de limón',a:'la soda',u:2000,q:1,step:1,off:1,t:q=>pl(String(q),'botella','botellas')+' de 2 L'},
+ hielo:{n:'Hielo',a:'el hielo',u:2250,q:1,step:1,off:1,opt:1,t:q=>pl(String(q),'bolsa','bolsas')+' de 5 lb'},
+ limon:{n:'Limones',a:'el limón',u:30,q:null,step:1,opt:1,t:q=>pl(String(q),'limón','limones')},
+ osito:{n:'Ositos de gomita',a:'los ositos',u:2,q:null,step:10,t:q=>pl(String(q),'osito','ositos')},
+ v16:{n:'Vasos de 16 oz',a:'los vasos',u:1,q:null,step:5,t:q=>pl(String(q),'vaso','vasos')},
+ v2:{n:'Vasitos de 2 oz',a:'los vasitos',u:1,q:null,step:5,t:q=>pl(String(q),'vasito','vasitos')}};
+const need=(i,cup)=>({...i,[cup===16?'v16':'v2']:1});
+const RONDA=(()=>{const o={};['solo','mezcla','cargado'].forEach(k=>Object.entries(need(REC[k].i,2)).forEach(([i,v])=>{o[i]=(o[i]||0)+v}));return o})();
+const MK=[...['nochebuena','burbujas','limon','nieve'].map(k=>[k,REC[k].n,need(REC[k].i,16)]),['ronda','Ronda de impostor',RONDA],['gomitas','Gomitas con vodka',need(REC.gomitas.i,2)]];
+const BKEY='cuentaNavidadBar',int=(v,d)=>Number.isInteger(v)&&v>=0&&v<1e5?v:d;
+let bz=(()=>{let g={};try{g=JSON.parse(localStorage.getItem(BKEY))||{}}catch(e){}
+  const o={on:{},q:{},done:{}};
+  Object.entries(STK).forEach(([k,x])=>{o.on[k]=typeof g.on?.[k]==='boolean'?g.on[k]:!x.off;o.q[k]=int(g.q?.[k],x.q)});
+  MK.forEach(([k])=>{o.done[k]=int(g.done?.[k],0)});return o})();
+const keepBar=()=>{try{localStorage.setItem(BKEY,JSON.stringify(bz))}catch(e){}};
+const remain=k=>bz.q[k]===null?Infinity:bz.q[k]*STK[k].u-MK.reduce((a,[m,,nd])=>a+(nd[k]||0)*bz.done[m],0);
+function canMake(nd){
+  let n=Infinity,by='';const miss=[];
+  Object.entries(nd).forEach(([k,v])=>{const x=STK[k];if(!x||!v)return;
+    if(!bz.on[k]){miss.push(x.n.toLowerCase());if(x.opt)return}
+    const c=bz.on[k]?Math.max(0,Math.floor(remain(k)/v+1e-9)):0;if(c<n){n=c;by=k}});
+  return {n:n===Infinity?'muchos':n,by,miss};
+}
+function drawBar(){
+  const left=bz.on.vodka?Math.max(0,Math.floor(remain('vodka')/30)):0,sum=i=>frac(vk().reduce((a,x)=>a+x[i],0));
+  $('bvN').textContent=left;
+  $('bvS').textContent=`De la botella llena salen 25: ${sum(1)} para el 24, ${sum(2)} para el 31 y ${sum(3)} para llevar.`;
+  const btn=(id,act,k,d,l,off)=>`<button type="button" class="alt" id="${id}" data-act="${act}" data-k="${k}" data-d="${d}" aria-label="${l}"${off?' disabled':''}>${d<0?'−':'+'}</button>`;
+  $('stock').innerHTML=Object.entries(STK).map(([k,x])=>`<li><label><input type="checkbox" id="sk-${k}" data-sk="${k}"${bz.on[k]?' checked':''}><span>${x.n}<small>${bz.on[k]?(bz.q[k]===null?'Sin contar':x.t(bz.q[k])):'Falta conseguir'}</small></span></label>${bz.on[k]?`<div class="st">${btn('sm-'+k,'sk',k,-1,'Menos '+x.n.toLowerCase(),!bz.q[k])}${btn('sp-'+k,'sk',k,1,'Más '+x.n.toLowerCase())}</div>`:''}</li>`).join('');
+  $('makes').innerHTML='<li class="hd" aria-hidden="true"><span>Salen</span><span></span><span>Servidos</span></li>'+MK.map(([k,n,nd])=>{const c=canMake(nd),out=c.n===0&&!c.miss.some(m=>STK[c.by].n.toLowerCase()===m);
+    return `<li><span class="n${c.n===0?' z':''}">${c.n}</span><div><strong>${n}</strong>${c.miss.length?`<small class="miss">Falta ${c.miss.join(' y ')}</small>`:''}${c.by&&(out||c.n)?`<small>${out?'Ya no alcanza':'Límite:'} ${STK[c.by].a}</small>`:''}</div><div class="st">${btn('mm-'+k,'mk',k,-1,'Quitar uno servido: '+n,!bz.done[k])}<output aria-label="Servidos">${bz.done[k]}</output>${btn('mp-'+k,'mk',k,1,'Servir uno: '+n,c.n===0)}</div></li>`}).join('');
+  $('bzR').disabled=!Object.values(bz.done).some(Boolean);
+}
+function setBar(fn,id){fn();keepBar();drawBar();drawCup();const e=$(id);if(e&&!e.disabled)e.focus({preventScroll:true});else if(e)e.parentElement.querySelector('button:not(:disabled)')?.focus({preventScroll:true})}
+const stepStock=(k,d)=>setBar(()=>{bz.q[k]=Math.max(0,(bz.q[k]||0)+d*STK[k].step)},(d<0?'sm-':'sp-')+k);
+const stepMake=(k,d)=>setBar(()=>{bz.done[k]=Math.max(0,bz.done[k]+d)},(d<0?'mm-':'mp-')+k);
+document.addEventListener('change',e=>{const k=e.target.dataset?.sk;if(k)setBar(()=>{bz.on[k]=e.target.checked},'sk-'+k)});
+$('bzR').onclick=()=>{const old={...bz.done};setBar(()=>{Object.keys(bz.done).forEach(k=>{bz.done[k]=0})},'mp-nochebuena');toast('Servidos en cero.',()=>setBar(()=>{bz.done=old},'bzR'))};
+function noteTab(k){['recetas','cuantos','agenda','juegos'].forEach(t=>{$('np-'+t).hidden=t!==k;$('nt-'+t).setAttribute('aria-pressed',t===k)});peek=false;drawNight()}
+// Marca lo que toca según la hora, solo en las dos madrugadas del plan.
+function nowIdx(){const d=new Date(),day=`${d.getMonth()+1}-${d.getDate()}`,m=d.getHours()*60+d.getMinutes();
+  if((day!=='12-25'&&day!=='1-1')||m<60||m>=360)return -1;
+  if((day==='12-25')!==(ng===0))return -1;
+  let i=-1;TIMES.forEach((h,j)=>{const [a,b]=h.split(':');if(+a*60+ +b<=m)i=j});return i}
+// Impostor: en cada ronda una persona mezcla y no toma. Con tantas rondas como personas,
+// a cada quien le toca mezclar una vez y tomar una vez cada tipo de vasito, así todos quedan iguales.
+const MED={mix:0,solo:0,mezcla:.5,cargado:1},IKEY='cuentaNavidadImpostor';
+const kindsOf=n=>['mix','cargado','solo','mezcla','mezcla'].slice(0,n);
+const drinkers=i=>P.filter(p=>!NOALC.includes(p)&&!nights()[i].out.includes(p)),others=i=>P.filter(p=>NOALC.includes(p)&&!nights()[i].out.includes(p));
+const game=i=>kindsOf(drinkers(i).length).reduce((a,k)=>a+MED[k],0),quota=i=>1+game(i);
+const vk=()=>P.filter(p=>!NOALC.includes(p)).map(p=>{const q=[0,1].map(i=>drinkers(i).includes(p)?quota(i):0);return [p,...q,Math.max(0,5-q[0]-q[1])]});
+const meds=x=>pl(frac(x),'medida','medidas');
+const IC={brindis:'M4 4h7l-1 6a2.500 2.500 0 01-5 0zM7.500 12.500V20M5 20h5M15 4h5l.500 6a3 3 0 01-6 0zM17.500 13v7M15 20h5',mascara:'M3 7c6-2.500 12-2.500 18 0 0 7-3 10.500-6 10.500-2 0-2-2-3-2s-1 2-3 2C6 17.500 3 14 3 7zM7 11h3M14 11h3',mimo:'M12 3.500a2 2 0 110 4 2 2 0 010-4M4 8l8 3 8-3M12 11v4M8 21l4-6 4 6',nacho:'M12 3l9 17H3zM12 10v.010M9 16v.010M14.500 15v.010',ojo:'M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM4 4l16 16',fuego:'M12 3c1 4 5 5.500 5 10.500a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5.500 1-9.500zM4 21h16',copa:'M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v5M8 20h8'};
+let ng=new Date()>new Date(2026,11,26)?1:0,rnd=0,peek=false;
+const TIMES=['1:00','1:20','1:55','2:20','3:00','3:35','4:00','5:00'];
+// Cada momento: icono, título, texto, vasos [receta, cuántos, nombre] y etiqueta.
+function agenda(i){
+  const n=drinkers(i).length,o=others(i).length,kd=kindsOf(n).slice(1),a=Math.ceil(n/2),b=n-a;
+  const cups=x=>[...new Set(kd)].map(k=>[k,x*kd.filter(j=>j===k).length,REC[k].m]).filter(c=>c[1]),rn=(x,y)=>x===y?'ronda '+x:`rondas ${x} y ${y}`;
+  return [['brindis','Brindis','Quien preparó gomitas con vodka brinda con Nieve roja.',[['nochebuena',n,'Nochebuena'],['nieve',o,'Nieve roja']],`Con vodka: 1 medida por persona`],
+   ['mascara','Impostor, '+rn(1,a),'En cada ronda mezcla alguien distinto.',cups(a),`Con vodka: ${meds(a*game(i))} entre todos`],
+   ['mimo','Mímica por equipos','Películas, canciones y cosas que han pasado en el grupo.',[]],
+   ['mascara','Impostor, '+rn(a+1,n),`Al terminar, cada quien tomó ${meds(game(i))} en el juego. Es lo último con alcohol de la noche.`,b?cups(b):[],`Con vodka: ${meds(b*game(i))} entre todos`],
+   ['nacho','Nachos','Un vaso de agua para cada quien.',[[{cup:16,i:{agua:330}},n+o,'Agua']]],
+   ['ojo','Gomitas a ciegas y torre de vasos','Con los ojos cerrados: ¿osito, gusano o delfín? Usen las gomitas normales.',[]],
+   ['fuego','Fogata con malvaviscos','Historias y “quién es más probable que…”. Usen palos largos, una cubeta de agua cerca y el vodka lejos del fuego.',[]],
+   ['copa','Cierre y premio','Gana el mejor mentiroso. Apaguen la fogata con agua y revisen que quede fría.',[]]];
+}
+function getDeal(i){
+  const d=drinkers(i),L=kindsOf(d.length);let all={};try{all=JSON.parse(localStorage.getItem(IKEY))||{}}catch(e){}
+  const t=all[i],ok=Array.isArray(t)&&t.length===d.length&&t.every(x=>x&&Object.keys(x).length===d.length&&d.every(p=>L.includes(x[p])));
+  return ok?t:newDeal(i);
+}
+function newDeal(i){
+  const mixUp=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+  const d=mixUp(drinkers(i)),n=d.length,L=mixUp(kindsOf(n));
+  const t=mixUp(d.map((_,x)=>Object.fromEntries(d.map((p,y)=>[p,L[(x+y)%n]]))));putDeal(i,t);return t;
+}
+function putDeal(i,t){try{const all=JSON.parse(localStorage.getItem(IKEY))||{};all[i]=t;localStorage.setItem(IKEY,JSON.stringify(all))}catch(e){}}
+function drawDeal(){
+  const t=getDeal(ng);if(!t.length){$('deal').innerHTML='<p>Esa noche no viene nadie que tome.</p>';return}
+  rnd=Math.min(rnd,t.length-1);const x=t[rnd],ps=P.filter(p=>p in x),m=ps.find(p=>x[p]==='mix'),od=['solo','mezcla','cargado'];
+  $('deal').innerHTML=`<div class="rnd" role="group" aria-label="Ronda">${t.map((_,i)=>`<button type="button" class="alt" id="rd-${i}" data-act="round" data-k="${i}" aria-pressed="${i===rnd}" aria-label="Ronda ${i+1}">${i+1}</button>`).join('')}</div>
+   <p class="who"><small>En la ronda ${rnd+1} mezcla</small>${esc(N(m))}</p>`+
+   (peek?`<ul>${ps.filter(p=>p!==m).sort((a,b)=>od.indexOf(x[a])-od.indexOf(x[b])).map(p=>`<li>${mini(x[p])}${esc(N(p))}<span>${REC[x[p]].m}</span></li>`).join('')}</ul>`:`<p class="note">Solo ${esc(N(m))} puede ver qué le toca a cada quien.</p>`)+
+   `<div class="tools"><button type="button" id="dlPeek" data-act="peek" aria-expanded="${peek}">${peek?'Ocultar':'Ver el reparto'}</button><button type="button" class="alt" id="dlNew" data-act="redeal">Sortear de nuevo</button></div>`;
+}
+const foc=id=>$(id)?.focus({preventScroll:true});
+function pickNight(i,id){ng=i;rnd=0;peek=false;drawNight();foc(id+'-'+i)}
+function pickRound(i){rnd=i;peek=false;drawDeal();foc('rd-'+i)}
+function redeal(){const i=ng,old=getDeal(i);newDeal(i);rnd=0;peek=false;drawDeal();foc('dlNew');toast('Nuevo sorteo listo.',()=>{putDeal(i,old);peek=false;drawDeal()})}
+function drawNight(){
+  const cur=nowIdx(),n=drinkers(ng).length,o=others(ng).length,A=agenda(ng);
+  ['na','nj'].forEach(id=>[0,1].forEach(i=>{$(id+'-'+i).setAttribute('aria-pressed',i===ng);$(id+'-'+i).textContent='Noche del '+nights()[i].d}));
+  $('agS').innerHTML=[[frac(quota(ng)),'medidas por persona, tope'],[n,'con vodka'],[o,'sin alcohol']].map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('');
+  $('agenda').innerHTML=A.map(([ic,t,d,c,tag],i)=>`<li class="${tag?'al':''}${i===cur?' now':''}"${i===cur?' aria-current="time"':''}><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IC[ic]}"/></svg></span><div><span class="num">${TIMES[i]} am</span><h3>${t}</h3><p>${d}</p>${c.some(x=>x[1])?`<div class="drk">${c.filter(x=>x[1]).map(([k,x,l])=>`<span>${mini(k)}<b>${x}</b><small>${l}</small></span>`).join('')}</div>`:''}<span class="tag${tag?'':' no'}">${tag||'Sin alcohol'}</span></div></li>`).join('');
+  $('vodka').innerHTML=vk().map(([p,...q])=>`<tr><th scope="row">${esc(N(p))}</th>${q.map(x=>`<td>${x?frac(x):'–'}</td>`).join('')}</tr>`).join('');
+  $('fq').textContent=quota(0)===quota(1)?meds(quota(0)):`${frac(quota(0))} y ${frac(quota(1))}`;
+  $('kinds').innerHTML=[['solo','Sin vodka'],['mezcla','½ medida'],['cargado','1 medida']].map(([k,t])=>`<li>${mini(k)}<b>${REC[k].m}</b><small>${t}</small></li>`).join('');
+  $('impWho').textContent=(others(ng).length?`${list(others(ng).map(N))} también ${others(ng).length>1?'votan':'vota'}. `:'')+'Quien mezcló no vota.';
+  drawDeal();
+}
+drawRec();drawBar();
+
+const VIEWS=['inicio','noche','personas','productos','cierre'];
 function route(focus){
   const h=location.hash.slice(1);
   if(h&&!VIEWS.includes(h))return;
@@ -783,6 +1129,15 @@ document.addEventListener('click',e=>{
   else if(a==='del')delPay(b.dataset.id);
   else if(a==='img')openImg(b.dataset.p==='plan'?'plan':+b.dataset.p);
   else if(a==='acct'){const x=ACC[+b.dataset.k];copy(x[1],'Número de '+x[0],'No se pudo copiar. Mantén presionado el número.')}
+  else if(a==='rec')pickRec(b.dataset.k);
+  else if(a==='vz')stepIng(b.dataset.k,+b.dataset.d);
+  else if(a==='ntab')noteTab(b.dataset.k);
+  else if(a==='nsel')pickNight(+b.dataset.k,b.dataset.id);
+  else if(a==='round')pickRound(+b.dataset.k);
+  else if(a==='peek'){peek=!peek;drawDeal();foc('dlPeek')}
+  else if(a==='redeal')redeal();
+  else if(a==='sk')stepStock(b.dataset.k,+b.dataset.d);
+  else if(a==='mk')stepMake(b.dataset.k,+b.dataset.d);
   else if(a==='night')openNight(+b.dataset.k);
   else if(a==='name')openName(b.dataset.kind,b.dataset.kind==='p'?P[+b.dataset.p]:b.dataset.id);
   else if(a==='fix')openFix(+b.dataset.p);
