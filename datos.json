@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T21:17:02.948Z",
+  "actualizado": "2026-12-25T21:21:23.802Z",
   "cfg": {
     "shares": {},
     "payers": {},
@@ -115,6 +115,16 @@
       "date": "2026-12-25",
       "note": "",
       "ts": 1798233416670
+    },
+    {
+      "id": "my3hwjdxsml3k",
+      "from": "Anderson",
+      "to": "Mateo",
+      "cents": 707,
+      "method": "Efectivo",
+      "date": "2026-12-25",
+      "note": "Pago $10",
+      "ts": 1798233679653
     }
   ]
 }
