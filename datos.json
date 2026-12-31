@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T21:21:23.802Z",
+  "actualizado": "2026-12-31T03:23:56.913Z",
   "cfg": {
     "shares": {},
     "payers": {},
@@ -37,7 +37,7 @@
       {
         "id": "t6",
         "n": "Otra salsa de queso para el 31",
-        "by": ""
+        "by": "Mateo"
       }
     ],
     "names": {},
@@ -125,6 +125,16 @@
       "date": "2026-12-25",
       "note": "Pago $10",
       "ts": 1798233679653
+    },
+    {
+      "id": "myb01ltj0swjn",
+      "from": "Eleazar",
+      "to": "Mateo",
+      "cents": 500,
+      "method": "Transferencia",
+      "date": "2026-12-30",
+      "note": "",
+      "ts": 1798687412408
     }
   ]
 }
